@@ -1,0 +1,24 @@
+setcpm(140/4)
+
+$: n("<0 4 0 9 7>*16".add("<7 _ _ 6 5 _ _ 6>*2")).scale("g:minor").trans(-12).o(3)
+  .s("sawtooth").lpf(slider(1664, 1000, 5000)).lpq(5).delay(0.4).pan(rand)
+  .fm(0.2).fmwave('white')
+  ._pianoroll()
+// more energy
+_$: s("top:1/2").fit().o(5)
+_$: s("white!4").att(0.4).o(6)
+
+//kick
+_$: s("bd:2!4")
+  .duck("3:4:5:6")
+  .duckdepth(0.8)
+  .duckattack(0.3)
+  ._scope()
+
+//Base
+_$: n("<2 3 7 3>*2").scale("g:minor").trans(-24)
+  .detune(rand)
+  .o(4)
+  .s("supersaw").lpf(slider(1832, 1000, 5000)).lpq(5)
+  ._pianoroll()
+
